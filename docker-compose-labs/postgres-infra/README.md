@@ -28,6 +28,10 @@ docker volume rm postgres-infra_pgadmin-data
 ----------------------------------------------------------
 docker exec -it postgresdb bash
 psql --host localhost --port 5432 --username postgres --dbname postgres
+
+# Create Admin Credentials
+CREATE USER your_admin_username WITH SUPERUSER PASSWORD 'your_secure_password';
+CREATE USER app_admin WITH SUPERUSER PASSWORD 'secure#password1';
 ```
 
 
