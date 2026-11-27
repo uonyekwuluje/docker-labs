@@ -1,7 +1,7 @@
 ---
 services:
   mariadb:
-    image: mariadb:10.7.8
+    image: mariadb:12.3.3
     hostname: mariadb
     restart: unless-stopped
     container_name: mariadb
@@ -18,7 +18,7 @@ services:
       - 3306:3306
 
   phpmyadmin:
-    image: phpmyadmin:5.2.0
+    image: phpmyadmin:5.2.3
     container_name: phpmyadmin   
     restart: always
     ports:
