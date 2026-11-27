@@ -1,5 +1,5 @@
-FROM gcr.io/kaniko-project/executor:v1.23.2 as base
-FROM ubuntu:24.04
+FROM gcr.io/kaniko-project/executor:v1.24.0 as base
+FROM ubuntu:26.04
 
 ENV SONAR_SCANNER_VERSION=6.2.1.4610
 ENV SONAR_SCANNER_HOME=/opt/sonar-scanner

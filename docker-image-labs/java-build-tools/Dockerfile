@@ -2,8 +2,8 @@ FROM fedora:39
 
 MAINTAINER Uchechukwu Onyekwuluje <uionyekwuluje@gmail.com>
 
-ENV JAVA_VERSION=18
-ENV MAVEN_VERSION=3.8.5
+ENV JAVA_VERSION=27
+ENV MAVEN_VERSION=3.10.2
 
 RUN dnf update -y && dnf upgrade -y
 RUN dnf install -y unzip wget p7zip p7zip-plugins kernel-headers kernel-devel 

@@ -2,12 +2,12 @@ FROM fedora:39
 
 MAINTAINER Uchechukwu Onyekwuluje <uionyekwuluje@gmail.com>
 
-ENV JAVA_VERSION=21
-ENV MAVEN_VERSION=3.9.6
-ENV SONAR_SCANNER_VERSION=5.0.1.3006
+ENV JAVA_VERSION=27
+ENV MAVEN_VERSION=3.10.2
+ENV SONAR_SCANNER_VERSION=8.5.0.16571
 ENV SONAR_SCANNER_HOME=/opt/sonar-scanner
 ENV MAVEN_HOME=/opt/apache-maven
-ENV NODEJS_VERSION=21.6.1
+ENV NODEJS_VERSION=26.9.0
 ENV NODEJS_HOME=/opt/nodejs
 
 RUN dnf update -y && dnf upgrade -y
@@ -25,9 +25,9 @@ RUN mkdir /opt/apache-maven && \
     rm apache-maven-${MAVEN_VERSION}-bin.tar.gz
 
 RUN rm -Rf ${SONAR_SCANNER_HOME} && \
-    wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${SONAR_SCANNER_VERSION}-linux.zip && \
-    unzip sonar-scanner-cli-${SONAR_SCANNER_VERSION}-linux.zip && \
-    mv sonar-scanner-${SONAR_SCANNER_VERSION}-linux ${SONAR_SCANNER_HOME}
+    wget https://binaries.sonarsource.com/Distribution/sonar-scanner-cli/sonar-scanner-cli-${SONAR_SCANNER_VERSION}-linux-x64.zip && \
+    unzip sonar-scanner-cli-${SONAR_SCANNER_VERSION}-linux-x64.zip && \
+    mv sonar-scanner-${SONAR_SCANNER_VERSION}-linux-x64 ${SONAR_SCANNER_HOME}
 
 RUN rm -Rf ${NODEJS_HOME} && \
     mkdir ${NODEJS_HOME} && \

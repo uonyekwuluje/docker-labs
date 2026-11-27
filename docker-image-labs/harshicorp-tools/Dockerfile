@@ -2,9 +2,9 @@ FROM alpine:3.12
 
 MAINTAINER Uchechukwu Onyekwuluje <uionyekwuluje@gmail.com>
 
-ENV TERRAFORM_VERSION="1.7.4"
+ENV TERRAFORM_VERSION="1.17.2"
 ENV TERRAFORM_LOCATION="/usr/bin/terraform"
-ENV PACKER_VERSION="1.10.1"
+ENV PACKER_VERSION="1.16.3"
 ENV PACKER_LOCATION="/usr/bin/packer"
 
 RUN apk update && \

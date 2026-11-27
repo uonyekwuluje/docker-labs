@@ -1,9 +1,9 @@
-FROM ubuntu:24.04
+FROM ubuntu:26.04
 MAINTAINER Uchechukwu Onyekwuluje <uionyekwuluje@gmail.com>
 
 ENV DEBIAN_FRONTEND=noninteractive
 
-ARG RUNNER_VERSION="2.320.0"
+ARG RUNNER_VERSION="2.338.2"
 #ARG TERRAFORM_VERSION="1.9.4"
 #ARG TERRAFORM_LOCATION="/usr/bin/terraform"
 
