@@ -33,6 +33,7 @@ MONGO_DATA
 ----------------------------------------------------------
 docker exec -it mongo /bin/bash
 mongosh
+mongosh --username admin --authenticationDatabase admin --password admin
 ```
 Configure
 ```

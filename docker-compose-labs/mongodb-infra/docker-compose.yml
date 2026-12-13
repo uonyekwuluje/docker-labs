@@ -1,8 +1,10 @@
 ---
 services:
-  mongo:
-    image: mongo:7.0.12
-    container_name: mongo
+  mongodb:
+    image: mongodb/mongodb-enterprise-server:8.3.17-ubuntu2204
+    restart: unless-stopped
+    container_name: mongodb
+    hostname: mongodb
     environment:
       MONGO_INITDB_ROOT_USERNAME: admin
       MONGO_INITDB_ROOT_PASSWORD: admin
@@ -11,36 +13,29 @@ services:
     networks:
       - MONGO
     volumes:
-      - type: volume
-        source: MONGO_DATA
-        target: /data/db
-      - type: volume
-        source: MONGO_CONFIG
-        target: /data/configdb
+      - mongodb_data:/data/db
 
   mongo-express:
     image: mongo-express:1.0.2
-    container_name: mongo-express
+    container_name: mongodb_ui
+    hostname: mongodb_ui
     environment:
       ME_CONFIG_MONGODB_ADMINUSERNAME: admin
       ME_CONFIG_MONGODB_ADMINPASSWORD: admin
       ME_CONFIG_OPTIONS_EDITORTHEME: ambiance
-      ME_CONFIG_MONGODB_SERVER: mongo
+      ME_CONFIG_MONGODB_SERVER: mongodb
       ME_CONFIG_MONGODB_PORT: 27017
-      ME_CONFIG_MONGODB_URL: "mongodb://mongo:27017"
+      ME_CONFIG_MONGODB_URL: "mongodb://mongodb:27017"
     ports:
       - "8081:8081"
     networks:
       - MONGO
     depends_on:
-      - mongo
+      - mongodb
 
 networks:
   MONGO:
     name: MONGO
 
 volumes:
-  MONGO_DATA:
-    name: MONGO_DATA
-  MONGO_CONFIG:
-    name: MONGO_CONFIG
+  mongodb_data:    
